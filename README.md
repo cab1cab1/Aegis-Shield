@@ -26,7 +26,7 @@ Aegis Shield is an open-source security project designed to provide malware dete
 - C
 - C++
 - Assembly
-- C--
+- C--(written by el GPT)
 - CMake
 - Qt 6
 - SQLite
@@ -76,4 +76,4 @@ See `LICENSE` for licensing information.
 
 ## Disclaimer
 
-Aegis is an independently developed defensive security project. It is currently experimental and should not be relied upon as the sole protection for any system.
+Aegis Shield is an independently developed defensive security project. It is currently experimental and should not be relied upon as the sole protection for any system.
