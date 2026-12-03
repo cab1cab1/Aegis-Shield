@@ -1,8 +1,8 @@
-# Aegis
+# Aegis Shield
 
 **A cross-platform defensive security suite for Windows and Linux.**
 
-Aegis is an open-source security project designed to provide malware detection, filesystem protection, network monitoring, and browser security through a modular architecture.
+Aegis Shield is an open-source security project designed to provide malware detection, filesystem protection, network monitoring, and browser security through a modular architecture.
 
 ## Features
 
@@ -51,7 +51,7 @@ Aegis is an open-source security project designed to provide malware detection, 
 
 ## Building
 
-Aegis uses CMake.
+Aegis Shield uses CMake.
 
 ```bash
 cmake -S . -B build
