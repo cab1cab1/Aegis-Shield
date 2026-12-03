@@ -1,4 +1,10 @@
 #include <aegis/platform.h>
+#include <sys/utsname.h>
+#include <sys/sysinfo.h>
+#include <unistd.h>
+
+#include <cstdio>
+#include <cstring>
 
 namespace {
 
@@ -39,5 +45,55 @@ extern "C" {
 const aegis_platform_info* aegis_platform_get_info(void) {
     return &platform_info;
 }
+
+int aegis_platform_get_system_info(
+    aegis_system_info* out_info
+) {
+    if (!out_info) {
+        return 0;
+    }
+
+    std::memset(out_info, 0, sizeof(*out_info));
+
+    if (gethostname(
+        out_info->hostname,
+        sizeof(out_info->hostname) - 1
+    ) != 0) {
+        return 0;
+    }
+
+    struct utsname system_info{};
+
+    if (uname(&system_info) != 0) {
+        return 0;
+    }
+
+    std::snprintf(
+        out_info->os_version,
+        sizeof(out_info->os_version),
+        "%s %s",
+        system_info.sysname,
+        system_info.release
+    );
+
+    long processors = sysconf(_SC_NPROCESSORS_ONLN);
+
+    if (processors > 0) {
+        out_info->processor_count =
+            static_cast<unsigned int>(processors);
+    }
+
+    struct sysinfo memory_info{};
+
+    if (sysinfo(&memory_info) == 0) {
+        out_info->total_memory_bytes =
+            static_cast<unsigned long long>(
+                memory_info.totalram
+            ) * memory_info.mem_unit;
+    }
+
+    return 1;
+}
+
 
 }
