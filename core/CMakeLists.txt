@@ -3,6 +3,11 @@ add_subdirectory(
     ${CMAKE_CURRENT_BINARY_DIR}/platform
 )
 
+add_subdirectory(
+    ${CMAKE_CURRENT_SOURCE_DIR}/../scanner
+    ${CMAKE_CURRENT_BINARY_DIR}/scanner
+)
+
 add_library(aegis_core STATIC
     src/core.cpp
 )
@@ -25,6 +30,7 @@ target_compile_definitions(aegis_core
 target_link_libraries(aegis_core
     PUBLIC
         aegis_platform
+        aegis_scanner
 )
 
 set_target_properties(aegis_core PROPERTIES
