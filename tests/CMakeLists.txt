@@ -1,5 +1,6 @@
 add_executable(aegis_core_smoke
     core_smoke.cpp
+    file_type_test.cpp
 )
 
 target_link_libraries(aegis_core_smoke
