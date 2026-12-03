@@ -33,6 +33,22 @@ typedef struct aegis_platform_info {
 const aegis_platform_info* aegis_platform_get_info(void);
 
 #ifdef __cplusplus
+  
+#define AEGIS_HOSTNAME_MAX 256
+#define AEGIS_OS_VERSION_MAX 128
+
+typedef struct aegis_system_info {
+    char hostname[AEGIS_HOSTNAME_MAX];
+    char os_version[AEGIS_OS_VERSION_MAX];
+
+    unsigned int processor_count;
+
+    unsigned long long total_memory_bytes;
+} aegis_system_info;
+
+int aegis_platform_get_system_info(
+    aegis_system_info* out_info
+);
 }
 #endif
 
