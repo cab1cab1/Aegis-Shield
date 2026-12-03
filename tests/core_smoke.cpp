@@ -1,5 +1,6 @@
 #include <aegis/core.h>
 #include <aegis/platform.h>
+#include <aegis/file_type.h>
 
 #include <cassert>
 #include <cstring>
@@ -127,5 +128,49 @@ And eventually, Python will enter the project for auxiliary analysis and testing
 
 Let's get Commit 004 compiling first!
 
-    return 0;
+      const unsigned char pe_signature[] = {
+        'M', 'Z'
+    };
+
+    const unsigned char elf_signature[] = {
+        0x7F, 'E', 'L', 'F'
+    };
+
+    const unsigned char png_signature[] = {
+        0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A
+    };
+
+    assert(
+        aegis_identify_file(
+            pe_signature,
+            sizeof(pe_signature)
+        ) == AEGIS_FILE_PE
+    );
+
+    assert(
+        aegis_identify_file(
+            elf_signature,
+            sizeof(elf_signature)
+        ) == AEGIS_FILE_ELF
+    );
+
+    assert(
+        aegis_identify_file(
+            png_signature,
+            sizeof(png_signature)
+        ) == AEGIS_FILE_PNG
+    );
+
+    assert(
+        aegis_identify_file(nullptr, 0) == AEGIS_FILE_UNKNOWN
+    );
+
+    assert(
+        std::strcmp(
+            aegis_file_type_name(AEGIS_FILE_PDF),
+            "PDF document"
+        ) == 0
+    );
+    
+  return 0;
 }
