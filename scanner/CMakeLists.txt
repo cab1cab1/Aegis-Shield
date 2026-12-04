@@ -1,5 +1,7 @@
 add_library(aegis_scanner STATIC
     src/file_type.cpp
+    src/file_reader.cpp
+    src/scan_result.cpp
 )
 
 target_include_directories(aegis_scanner
