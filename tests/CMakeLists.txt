@@ -1,6 +1,5 @@
 add_executable(aegis_core_smoke
     core_smoke.cpp
-    file_type_test.cpp
 )
 
 target_link_libraries(aegis_core_smoke
@@ -11,4 +10,32 @@ target_link_libraries(aegis_core_smoke
 add_test(
     NAME aegis_core_smoke
     COMMAND aegis_core_smoke
+)
+
+add_executable(aegis_file_reader_test
+    file_reader_test.cpp
+)
+
+target_link_libraries(aegis_file_reader_test
+    PRIVATE
+        aegis_scanner
+)
+
+add_test(
+    NAME aegis_file_reader_test
+    COMMAND aegis_file_reader_test
+)
+
+add_executable(aegis_scan_result_test
+    scan_result_test.cpp
+)
+
+target_link_libraries(aegis_scan_result_test
+    PRIVATE
+        aegis_scanner
+)
+
+add_test(
+    NAME aegis_scan_result_test
+    COMMAND aegis_scan_result_test
 )
