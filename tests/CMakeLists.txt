@@ -75,3 +75,7 @@ add_test(
         "-DTEST_DIRECTORY=${CMAKE_CURRENT_BINARY_DIR}/cli-fixture"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/cli_test.cmake"
 )
+
+add_executable(aegis_static_analysis_test static_analysis_test.cpp)
+target_link_libraries(aegis_static_analysis_test PRIVATE aegis_scanner)
+add_test(NAME aegis_static_analysis_test COMMAND aegis_static_analysis_test)
