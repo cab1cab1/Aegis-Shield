@@ -11,6 +11,7 @@ include(CTest)
 add_subdirectory(platform)
 add_subdirectory(scanner)
 add_subdirectory(core)
+add_subdirectory(cli)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)
