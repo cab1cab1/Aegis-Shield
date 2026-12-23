@@ -1,6 +1,7 @@
 #include <aegis/scanner.h>
 
 #include <aegis/file_reader.h>
+#include <aegis/sha256.h>
 
 #include <cstdint>
 #include <filesystem>
@@ -23,13 +24,10 @@ void set_scan_error(
     report->file_type = AEGIS_FILE_UNKNOWN;
 }
 
-}
-
-extern "C" {
-
-int aegis_scan_file(
+int scan_file_impl(
     const char* path,
     unsigned long long max_file_size,
+    const aegis_signature_db* database,
     aegis_scan_report* out_report
 ) {
     if (!out_report) {
@@ -91,17 +89,80 @@ int aegis_scan_file(
         bytes_read
     );
 
-    // File-format identification is not malware detection. Until a detection
-    // engine is configured, successful reads must remain UNKNOWN, not CLEAN.
-    aegis_scan_result_set(
-        &out_report->result,
-        AEGIS_SCAN_UNKNOWN,
+    if (!database || aegis_signature_db_count(database) == 0) {
+        aegis_scan_result_set(
+            &out_report->result,
+            AEGIS_SCAN_UNKNOWN,
+            bytes_read,
+            0,
+            "File read and classified; no signatures are loaded"
+        );
+        return 1;
+    }
+
+    unsigned char digest[AEGIS_SHA256_SIZE]{};
+    if (!aegis_sha256(
+        contents.empty() ? nullptr : contents.data(),
         bytes_read,
-        0,
-        "File read and classified; no detection engine is configured"
+        digest
+    )) {
+        set_scan_error(out_report, "Could not calculate SHA-256 digest");
+        return 0;
+    }
+
+    char threat_name[129]{};
+    const int match = aegis_signature_db_find(
+        database,
+        digest,
+        threat_name,
+        sizeof(threat_name)
     );
 
+    if (match < 0) {
+        set_scan_error(out_report, "Signature database lookup failed");
+        return 0;
+    }
+
+    if (match == 1) {
+        aegis_scan_result_set(
+            &out_report->result,
+            AEGIS_SCAN_THREAT,
+            bytes_read,
+            1,
+            threat_name
+        );
+        return 1;
+    }
+
+    aegis_scan_result_set(
+        &out_report->result,
+        AEGIS_SCAN_CLEAN,
+        bytes_read,
+        0,
+        "No match in the configured SHA-256 signature database"
+    );
     return 1;
+}
+
+}
+
+extern "C" {
+
+int aegis_scan_file(
+    const char* path,
+    unsigned long long max_file_size,
+    aegis_scan_report* out_report
+) {
+    return scan_file_impl(path, max_file_size, nullptr, out_report);
+}
+
+int aegis_scan_file_with_signatures(
+    const char* path,
+    unsigned long long max_file_size,
+    const aegis_signature_db* database,
+    aegis_scan_report* out_report
+) {
+    return scan_file_impl(path, max_file_size, database, out_report);
 }
 
 }

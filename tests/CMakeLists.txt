@@ -53,3 +53,17 @@ add_test(
     NAME aegis_sha256_test
     COMMAND aegis_sha256_test
 )
+
+add_executable(aegis_scanner_signature_test
+    scanner_signature_test.cpp
+)
+
+target_link_libraries(aegis_scanner_signature_test
+    PRIVATE
+        aegis_scanner
+)
+
+add_test(
+    NAME aegis_scanner_signature_test
+    COMMAND aegis_scanner_signature_test
+)
