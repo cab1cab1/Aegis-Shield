@@ -4,7 +4,7 @@
 extern "C" {
 #endif
 typedef enum aegis_executable_format { AEGIS_EXECUTABLE_NONE = 0, AEGIS_EXECUTABLE_PE } aegis_executable_format;
-typedef enum aegis_executable_architecture { AEGIS_ARCH_UNKNOWN = 0, AEGIS_ARCH_X86, AEGIS_ARCH_X86_64, AEGIS_ARCH_ARM, AEGIS_ARCH_ARM64 } aegis_executable_architecture;
+typedef enum aegis_executable_architecture { AEGIS_EXEC_ARCH_UNKNOWN = 0, AEGIS_EXEC_ARCH_X86, AEGIS_EXEC_ARCH_X86_64, AEGIS_EXEC_ARCH_ARM, AEGIS_EXEC_ARCH_ARM64 } aegis_executable_architecture;
 enum {
  AEGIS_ANALYSIS_WARNING_NONE = 0,
  AEGIS_ANALYSIS_WARNING_NO_SECTIONS = 1U << 0,

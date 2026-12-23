@@ -16,9 +16,9 @@ std::vector<unsigned char> make_pe(){
 int main(){
  aegis_executable_report r{};assert(aegis_analyze_executable(nullptr,0U,&r)==-1);assert(aegis_analyze_executable(nullptr,0U,nullptr)==-1);
  const unsigned char text[]={'n','o','t',' ','P','E'};assert(aegis_analyze_executable(text,sizeof(text),&r)==0);
- auto pe=make_pe();assert(aegis_analyze_executable(pe.data(),pe.size(),&r)==1);assert(r.format==AEGIS_EXECUTABLE_PE);assert(r.architecture==AEGIS_ARCH_X86_64);assert(r.bits==64U);assert(r.section_count==1U);assert(r.entry_point==0x1000U);assert(r.warnings==0U);assert(r.heuristic_score==0U);
+ auto pe=make_pe();assert(aegis_analyze_executable(pe.data(),pe.size(),&r)==1);assert(r.format==AEGIS_EXECUTABLE_PE);assert(r.architecture==AEGIS_EXEC_ARCH_X86_64);assert(r.bits==64U);assert(r.section_count==1U);assert(r.entry_point==0x1000U);assert(r.warnings==0U);assert(r.heuristic_score==0U);
  p32(pe,0x188U+20U,0xfffffff0U);assert(aegis_analyze_executable(pe.data(),pe.size(),&r)==1);assert((r.warnings&AEGIS_ANALYSIS_WARNING_SECTION_OUT_OF_BOUNDS)!=0U);
  pe=make_pe();p16(pe,0x86U,0xffffU);assert(aegis_analyze_executable(pe.data(),pe.size(),&r)==1);assert((r.warnings&AEGIS_ANALYSIS_WARNING_TRUNCATED_SECTION_TABLE)!=0U);
  pe=make_pe();p32(pe,0x98U+16U,0x9000U);assert(aegis_analyze_executable(pe.data(),pe.size(),&r)==1);assert((r.warnings&AEGIS_ANALYSIS_WARNING_ENTRYPOINT_NOT_EXECUTABLE)!=0U);
- assert(aegis_executable_architecture_name(AEGIS_ARCH_ARM64)!=nullptr);return 0;
+ assert(aegis_executable_architecture_name(AEGIS_EXEC_ARCH_ARM64)!=nullptr);return 0;
 }

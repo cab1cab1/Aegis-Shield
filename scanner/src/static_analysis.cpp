@@ -15,8 +15,8 @@ std::uint32_t read_u32(const unsigned char* d, std::size_t o) {
 }
 void warn(aegis_executable_report* r, unsigned int flag) { r->warnings |= flag; ++r->heuristic_score; }
 aegis_executable_architecture arch(std::uint16_t m) {
- switch(m) { case 0x014c:return AEGIS_ARCH_X86; case 0x8664:return AEGIS_ARCH_X86_64;
- case 0x01c0: case 0x01c4:return AEGIS_ARCH_ARM; case 0xaa64:return AEGIS_ARCH_ARM64; default:return AEGIS_ARCH_UNKNOWN; }
+ switch(m) { case 0x014c:return AEGIS_EXEC_ARCH_X86; case 0x8664:return AEGIS_EXEC_ARCH_X86_64;
+ case 0x01c0: case 0x01c4:return AEGIS_EXEC_ARCH_ARM; case 0xaa64:return AEGIS_EXEC_ARCH_ARM64; default:return AEGIS_EXEC_ARCH_UNKNOWN; }
 }
 }
 extern "C" {
@@ -59,6 +59,6 @@ int aegis_analyze_executable(const unsigned char* data, unsigned long long size,
  return 1;
 }
 const char* aegis_executable_architecture_name(aegis_executable_architecture a) {
- switch(a) { case AEGIS_ARCH_X86:return "x86"; case AEGIS_ARCH_X86_64:return "x86-64"; case AEGIS_ARCH_ARM:return "ARM"; case AEGIS_ARCH_ARM64:return "ARM64"; default:return "Unknown"; }
+ switch(a) { case AEGIS_EXEC_ARCH_X86:return "x86"; case AEGIS_EXEC_ARCH_X86_64:return "x86-64"; case AEGIS_EXEC_ARCH_ARM:return "ARM"; case AEGIS_EXEC_ARCH_ARM64:return "ARM64"; default:return "Unknown"; }
 }
 }
