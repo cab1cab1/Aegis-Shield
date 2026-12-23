@@ -3,6 +3,7 @@ add_library(aegis_scanner STATIC
     src/file_reader.cpp
     src/scan_result.cpp
     src/sha256.cpp
+    src/signature_db.cpp
     src/scanner.cpp
 )
 
