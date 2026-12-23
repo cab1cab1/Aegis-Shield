@@ -17,6 +17,7 @@ Aegis Shield is an independently developed security-engineering project. Its goa
 - Strict, atomic loading of tab-separated signature files.
 - File scanning with explicit `UNKNOWN`, `CLEAN`, `THREAT`, and `ERROR` outcomes.
 - Command-line scanner with human-readable and JSON output.
+- Bounds-checked PE static analysis: architecture, bitness, entry point, section table, and structural warning flags.
 - Linux and Windows CI builds with automated tests.
 
 A `CLEAN` result currently means only that the file's exact SHA-256 digest did not match an entry in the loaded database. It is not a claim that the file is benign. With no signatures loaded, scans remain `UNKNOWN`.
@@ -24,7 +25,8 @@ A `CLEAN` result currently means only that the file's exact SHA-256 digest did n
 ## Planned
 
 - Signed and versioned signature-database updates.
-- Static heuristics and structured executable-format inspection.
+- Expanded static analysis for ELF and additional executable formats.
+- More research-backed, explainable heuristics with calibrated severity (the current PE score is a structural-warning count, not a probability).
 - Quarantine with integrity checks, access controls, and safe restore.
 - Recursive directory scanning and exclusion policies.
 - Real-time filesystem monitoring.

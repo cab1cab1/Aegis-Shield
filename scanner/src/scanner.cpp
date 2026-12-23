@@ -2,6 +2,7 @@
 
 #include <aegis/file_reader.h>
 #include <aegis/sha256.h>
+#include <aegis/static_analysis.h>
 
 #include <cstdint>
 #include <filesystem>
@@ -22,6 +23,7 @@ void set_scan_error(
         description
     );
     report->file_type = AEGIS_FILE_UNKNOWN;
+    report->executable = aegis_executable_report{};
 }
 
 int scan_file_impl(
@@ -37,6 +39,7 @@ int scan_file_impl(
     try {
     aegis_scan_result_reset(&out_report->result);
     out_report->file_type = AEGIS_FILE_UNKNOWN;
+    out_report->executable = aegis_executable_report{};
 
     if (!path || path[0] == '\0' || max_file_size == 0) {
         set_scan_error(
@@ -89,6 +92,14 @@ int scan_file_impl(
         contents.empty() ? nullptr : contents.data(),
         bytes_read
     );
+
+    if (out_report->file_type == AEGIS_FILE_PE) {
+        aegis_analyze_executable(
+            contents.data(),
+            bytes_read,
+            &out_report->executable
+        );
+    }
 
     if (!database || aegis_signature_db_count(database) == 0) {
         aegis_scan_result_set(

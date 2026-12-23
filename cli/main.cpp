@@ -120,6 +120,7 @@ std::string json_escape(std::string_view value) {
 void print_report(const aegis_scan_report& report, bool json) {
     const char* status = aegis_scan_status_string(report.result.status);
     const char* file_type = aegis_file_type_name(report.file_type);
+    const bool has_pe = report.executable.format == AEGIS_EXECUTABLE_PE;
 
     if (json) {
         std::cout
@@ -128,9 +129,22 @@ void print_report(const aegis_scan_report& report, bool json) {
             << "  \"file_type\": \"" << json_escape(file_type) << "\",\n"
             << "  \"bytes_scanned\": " << report.result.bytes_scanned << ",\n"
             << "  \"detections\": " << report.result.detections << ",\n"
-            << "  \"description\": \""
-            << json_escape(report.result.description) << "\"\n"
-            << "}\n";
+            << "  \"description\": \"" << json_escape(report.result.description) << "\",\n"
+            << "  \"executable_analysis\": ";
+        if (has_pe) {
+            std::cout
+                << "{\"architecture\":\""
+                << aegis_executable_architecture_name(report.executable.architecture)
+                << "\",\"bits\":" << report.executable.bits
+                << ",\"sections\":" << report.executable.section_count
+                << ",\"entry_point\":" << report.executable.entry_point
+                << ",\"warning_flags\":" << report.executable.warnings
+                << ",\"heuristic_score\":" << report.executable.heuristic_score
+                << "}";
+        } else {
+            std::cout << "null";
+        }
+        std::cout << "\n}\n";
         return;
     }
 
@@ -140,6 +154,17 @@ void print_report(const aegis_scan_report& report, bool json) {
         << "Bytes scanned: " << report.result.bytes_scanned << '\n'
         << "Detections: " << report.result.detections << '\n'
         << "Details: " << report.result.description << '\n';
+
+    if (has_pe) {
+        std::cout
+            << "Executable architecture: "
+            << aegis_executable_architecture_name(report.executable.architecture) << '\n'
+            << "Executable bits: " << report.executable.bits << '\n'
+            << "Sections: " << report.executable.section_count << '\n'
+            << "Entry point: " << report.executable.entry_point << '\n'
+            << "Structural warning flags: " << report.executable.warnings << '\n'
+            << "Heuristic score: " << report.executable.heuristic_score << '\n';
+    }
 }
 
 int exit_code(aegis_scan_status status) {

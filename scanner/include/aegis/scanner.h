@@ -4,6 +4,7 @@
 #include <aegis/scan_result.h>
 #include <aegis/file_type.h>
 #include <aegis/signature_db.h>
+#include <aegis/static_analysis.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -12,6 +13,7 @@ extern "C" {
 typedef struct aegis_scan_report {
     aegis_scan_result result;
     aegis_file_type file_type;
+    aegis_executable_report executable;
 } aegis_scan_report;
 
 /*
