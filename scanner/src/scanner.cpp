@@ -34,6 +34,7 @@ int scan_file_impl(
         return 0;
     }
 
+    try {
     aegis_scan_result_reset(&out_report->result);
     out_report->file_type = AEGIS_FILE_UNKNOWN;
 
@@ -142,6 +143,10 @@ int scan_file_impl(
         "No match in the configured SHA-256 signature database"
     );
     return 1;
+    } catch (...) {
+        set_scan_error(out_report, "Unexpected scanner failure");
+        return 0;
+    }
 }
 
 }
