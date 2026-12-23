@@ -120,7 +120,7 @@ std::string json_escape(std::string_view value) {
 void print_report(const aegis_scan_report& report, bool json) {
     const char* status = aegis_scan_status_string(report.result.status);
     const char* file_type = aegis_file_type_name(report.file_type);
-    const bool has_pe = report.executable.format == AEGIS_EXECUTABLE_PE;
+    const bool has_executable = report.executable.format == AEGIS_EXECUTABLE_PE || report.executable.format == AEGIS_EXECUTABLE_ELF;
 
     if (json) {
         std::cout
@@ -131,7 +131,7 @@ void print_report(const aegis_scan_report& report, bool json) {
             << "  \"detections\": " << report.result.detections << ",\n"
             << "  \"description\": \"" << json_escape(report.result.description) << "\",\n"
             << "  \"executable_analysis\": ";
-        if (has_pe) {
+        if (has_executable) {
             std::cout
                 << "{\"architecture\":\""
                 << aegis_executable_architecture_name(report.executable.architecture)
@@ -155,7 +155,7 @@ void print_report(const aegis_scan_report& report, bool json) {
         << "Detections: " << report.result.detections << '\n'
         << "Details: " << report.result.description << '\n';
 
-    if (has_pe) {
+    if (has_executable) {
         std::cout
             << "Executable architecture: "
             << aegis_executable_architecture_name(report.executable.architecture) << '\n'
