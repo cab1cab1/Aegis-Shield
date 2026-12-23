@@ -2,6 +2,7 @@
 
 #include <aegis/file_reader.h>
 
+#include <cstdint>
 #include <filesystem>
 #include <limits>
 #include <vector>
@@ -60,12 +61,7 @@ int aegis_scan_file(
         return 0;
     }
 
-    if (
-        file_size > std::numeric_limits<std::size_t>::max() ||
-        file_size > static_cast<std::uintmax_t>(
-            std::numeric_limits<unsigned long long>::max()
-        )
-    ) {
+    if (file_size > std::numeric_limits<std::size_t>::max()) {
         set_scan_error(out_report, "File is too large for this process");
         return 0;
     }
