@@ -1,13 +1,3 @@
-add_subdirectory(
-    ${CMAKE_CURRENT_SOURCE_DIR}/../platform
-    ${CMAKE_CURRENT_BINARY_DIR}/platform
-)
-
-add_subdirectory(
-    ${CMAKE_CURRENT_SOURCE_DIR}/../scanner
-    ${CMAKE_CURRENT_BINARY_DIR}/scanner
-)
-
 add_library(aegis_core STATIC
     src/core.cpp
 )
