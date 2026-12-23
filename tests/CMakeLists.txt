@@ -67,3 +67,11 @@ add_test(
     NAME aegis_scanner_signature_test
     COMMAND aegis_scanner_signature_test
 )
+
+add_test(
+    NAME aegis_cli_integration
+    COMMAND ${CMAKE_COMMAND}
+        "-DAEGIS_EXECUTABLE=$<TARGET_FILE:aegis>"
+        "-DTEST_DIRECTORY=${CMAKE_CURRENT_BINARY_DIR}/cli-fixture"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/cli_test.cmake"
+)
