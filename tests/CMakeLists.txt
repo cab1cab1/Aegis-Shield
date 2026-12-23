@@ -79,3 +79,7 @@ add_test(
 add_executable(aegis_static_analysis_test static_analysis_test.cpp)
 target_link_libraries(aegis_static_analysis_test PRIVATE aegis_scanner)
 add_test(NAME aegis_static_analysis_test COMMAND aegis_static_analysis_test)
+
+add_executable(aegis_scanner_static_test scanner_static_test.cpp)
+target_link_libraries(aegis_scanner_static_test PRIVATE aegis_scanner)
+add_test(NAME aegis_scanner_static_test COMMAND aegis_scanner_static_test)
